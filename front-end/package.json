@@ -1,0 +1,11 @@
+{
+  "name": "fashion-shop-frontends",
+  "private": true,
+  "workspaces": ["customer-web", "admin-web", "packages/core"],
+  "scripts": {
+    "dev:customer": "npm --workspace customer-web run dev",
+    "dev:admin": "npm --workspace admin-web run dev",
+    "build": "npm run build --workspace @fashion/core && npm run build --workspace customer-web && npm run build --workspace admin-web",
+    "test": "npm run test --workspace customer-web && npm run test --workspace admin-web"
+  }
+}

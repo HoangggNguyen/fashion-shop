@@ -5,7 +5,12 @@ target/
 *.iml
 .vscode/
 .env
+.codex-home/
+.docker-config/
 node_modules/
 dist/
 data/
 *.log
+
+# TypeScript build metadata
+*.tsbuildinfo

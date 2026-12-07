@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+    <changeSet id="001-auth-tables" author="fashion-shop">
+        <createTable tableName="users">
+            <column name="id" type="BIGINT" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="email" type="VARCHAR(255)"><constraints nullable="false" unique="true" uniqueConstraintName="uk_users_email"/></column>
+            <column name="password_hash" type="VARCHAR(255)"><constraints nullable="false"/></column>
+            <column name="full_name" type="VARCHAR(255)"><constraints nullable="false"/></column>
+            <column name="phone" type="VARCHAR(32)"/>
+            <column name="gender" type="VARCHAR(32)"/>
+            <column name="birth_date" type="DATE"/>
+            <column name="avatar_url" type="VARCHAR(2048)"/>
+            <column name="role" type="VARCHAR(16)"><constraints nullable="false"/></column>
+            <column name="status" type="VARCHAR(16)"><constraints nullable="false"/></column>
+            <column name="email_verified" type="BOOLEAN" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="created_at" type="TIMESTAMP(6)"><constraints nullable="false"/></column>
+            <column name="updated_at" type="TIMESTAMP(6)"><constraints nullable="false"/></column>
+        </createTable>
+        <createIndex tableName="users" indexName="idx_users_status"><column name="status"/></createIndex>
+        <createIndex tableName="users" indexName="idx_users_role"><column name="role"/></createIndex>
+
+        <createTable tableName="refresh_tokens">
+            <column name="id" type="BIGINT" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="user_id" type="BIGINT"><constraints nullable="false"/></column>
+            <column name="token_hash" type="VARCHAR(255)"><constraints nullable="false" unique="true" uniqueConstraintName="uk_refresh_tokens_hash"/></column>
+            <column name="expires_at" type="TIMESTAMP(6)"><constraints nullable="false"/></column>
+            <column name="revoked" type="BOOLEAN" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="created_at" type="TIMESTAMP(6)"><constraints nullable="false"/></column>
+            <column name="updated_at" type="TIMESTAMP(6)"><constraints nullable="false"/></column>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="refresh_tokens" baseColumnNames="user_id" constraintName="fk_refresh_tokens_user" referencedTableName="users" referencedColumnNames="id"/>
+        <createIndex tableName="refresh_tokens" indexName="idx_refresh_tokens_user"><column name="user_id"/></createIndex>
+
+        <createTable tableName="password_reset_tokens">
+            <column name="id" type="BIGINT" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="user_id" type="BIGINT"><constraints nullable="false"/></column>
+            <column name="token_hash" type="VARCHAR(255)"><constraints nullable="false" unique="true" uniqueConstraintName="uk_password_reset_tokens_hash"/></column>
+            <column name="expires_at" type="TIMESTAMP(6)"><constraints nullable="false"/></column>
+            <column name="used" type="BOOLEAN" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="created_at" type="TIMESTAMP(6)"><constraints nullable="false"/></column>
+            <column name="updated_at" type="TIMESTAMP(6)"><constraints nullable="false"/></column>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="password_reset_tokens" baseColumnNames="user_id" constraintName="fk_password_reset_tokens_user" referencedTableName="users" referencedColumnNames="id"/>
+        <createIndex tableName="password_reset_tokens" indexName="idx_password_reset_tokens_user"><column name="user_id"/></createIndex>
+
+        <createTable tableName="addresses">
+            <column name="id" type="BIGINT" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="user_id" type="BIGINT"><constraints nullable="false"/></column>
+            <column name="receiver_name" type="VARCHAR(255)"><constraints nullable="false"/></column>
+            <column name="phone" type="VARCHAR(32)"><constraints nullable="false"/></column>
+            <column name="province" type="VARCHAR(255)"><constraints nullable="false"/></column>
+            <column name="district" type="VARCHAR(255)"><constraints nullable="false"/></column>
+            <column name="ward" type="VARCHAR(255)"><constraints nullable="false"/></column>
+            <column name="street" type="VARCHAR(255)"><constraints nullable="false"/></column>
+            <column name="is_default" type="BOOLEAN" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="created_at" type="TIMESTAMP(6)"><constraints nullable="false"/></column>
+            <column name="updated_at" type="TIMESTAMP(6)"><constraints nullable="false"/></column>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="addresses" baseColumnNames="user_id" constraintName="fk_addresses_user" referencedTableName="users" referencedColumnNames="id"/>
+        <createIndex tableName="addresses" indexName="idx_addresses_user"><column name="user_id"/></createIndex>
+    </changeSet>
+</databaseChangeLog>

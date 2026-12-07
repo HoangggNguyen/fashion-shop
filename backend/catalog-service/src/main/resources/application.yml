@@ -4,6 +4,19 @@ server:
 spring:
   application:
     name: catalog-service
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/catalog_db
+    username: ${DB_USER:shop_user}
+    password: ${DB_PASSWORD:shop_password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+
+app:
+  internal-token: ${INTERNAL_TOKEN:dev-internal-token-change-in-prod}
 
 management:
   endpoints:
