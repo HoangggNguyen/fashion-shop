@@ -1,7 +1,7 @@
 # RULES.md — coding rules (obey strictly)
 
 ## R1 Stack & versions
-- Java 19, Spring Boot 3.3.x, Maven, Spring Data JPA (Hibernate), Flyway, MySQL 8, Lombok, MapStruct, springdoc-openapi, JHipster common/modern Spring libs (where helpful, e.g. `tech.jhipster:jhipster-framework` / PaginationUtil / ResponseUtil), JUnit 5, Mockito, H2 (MySQL mode for `@DataJpaTest`).
+- Java 19, Spring Boot 3.3.x, Maven, Spring Data JPA (Hibernate), Liquibase XML, MySQL 8 (Docker Compose), Lombok, MapStruct, springdoc-openapi, JHipster common/modern Spring libs (where helpful, e.g. `tech.jhipster:jhipster-framework` / PaginationUtil / ResponseUtil), JUnit 5, Mockito, H2 (MySQL mode for `@DataJpaTest`).
 - Inter-service HTTP: Spring `RestClient` wrapped in a client class (no Feign needed). Timeouts: connect 2s, read 5s.
 - Frontend: React 18, Vite, TypeScript (strict), React Router, TanStack Query, Axios, Tailwind CSS, React Hook Form + Zod.
 
@@ -38,7 +38,7 @@ exception/    service-specific exceptions
 
 ## R5 Database
 - One MySQL server, one schema per service (`<service>_db`). NO cross-schema joins, NO cross-service foreign keys; store foreign ids as plain BIGINT.
-- Schema changes ONLY via Flyway: `src/main/resources/db/migration/V<n>__<desc>.sql`. Never edit an applied migration. `spring.jpa.hibernate.ddl-auto=validate`.
+- Schema changes ONLY via Liquibase XML: `src/main/resources/db/changelog/db.changelog-master.xml` includes versioned XML changelogs. Never edit an applied changeset; add a new changeset. `spring.jpa.hibernate.ddl-auto=validate`.
 - Every table: `id`, `created_at`, `updated_at` (auditing via `BaseEntity` in `common`). Soft delete (`deleted` BOOLEAN) only where SPEC says.
 - Index every FK-like column and every filter/sort column. Unique constraints in DB, not only in code.
 - Concurrency: optimistic locking (`@Version`) on `stock`; pessimistic `SELECT ... FOR UPDATE` only inside inventory reservation.
@@ -89,13 +89,13 @@ exception/    service-specific exceptions
 - Commits: Conventional Commits. One task = one commit.
 - Each service has `README.md` ≤ 20 lines: run command, env vars, port. No other prose docs.
 
-## R11 Local run (no Docker)
-- Run MySQL 8 directly on localhost (`3306`) with init SQL script creating all `*_db` schemas + user; MailHog (or local SMTP / dev mail logger) on `1025`/`8025`.
+## R11 Local run (Docker MySQL)
+- Run MySQL 8 with `docker compose up -d mysql`; initialization creates all `*_db` schemas and the local service user. MailHog (or local SMTP / dev mail logger) on `1025`/`8025`.
 - Each service runs via `mvn -pl <service> spring-boot:run` or `java -jar`, configured via `.env` / environment variables (`.env.example` committed).
 - Health: `/actuator/health` on every service. Provide local start/stop helper scripts in `scripts/`.
 
 ## R12 Frontend rules
-- Folder: `src/{api,components,features/<feature>,pages,routes,hooks,types,utils}`.
+- Folder: `front-end/{customer-web,admin-web,packages}`. Customer and admin are independently runnable React + TypeScript microfrontends; shared packages hold design tokens, UI, contracts, and API utilities. Each app uses `src/{api,components,features/<feature>,pages,routes,hooks,types,utils}`.
 - All HTTP via a single Axios instance (`api/http.ts`) with JWT interceptor + refresh-on-401 once.
 - Server state with TanStack Query; local UI state with `useState`; cart for guests in `localStorage`.
 - Forms: React Hook Form + Zod. No `any`. Components ≤ 200 lines.

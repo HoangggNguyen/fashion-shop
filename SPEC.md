@@ -5,8 +5,8 @@ Online clothing store. Roles: GUEST, CUSTOMER, ADMIN. Currency VND. Payment: COD
 Out of scope: RabbitMQ, Redis, Kafka, social login, multi-language, shipping carrier API, returns refund automation, recommendation engine.
 
 ## §2 Ports & infra
-gateway 8080 | auth 8081 | catalog 8082 | inventory 8083 | cart 8084 | promotion 8085 | order 8086 | payment 8087 | notification 8088 | frontend 5173 | MySQL 3306 (localhost) | MailHog SMTP 1025 / UI 8025 (or local SMTP).
-Service URLs via env, e.g. `CATALOG_URL=http://localhost:8082`. No service discovery, no Docker.
+gateway 8080 | auth 8081 | catalog 8082 | inventory 8083 | cart 8084 | promotion 8085 | order 8086 | payment 8087 | notification 8088 | customer-web 5173 | admin-web 5174 | MySQL 3306 (Docker) | MailHog SMTP 1025 / UI 8025 (or local SMTP).
+Service URLs via env, e.g. `CATALOG_URL=http://localhost:8082`. MySQL runs in Docker Compose; application services run locally during development.
 
 ## §3 Gateway routes (Spring Cloud Gateway)
 | Path prefix | Target | Auth |
@@ -37,7 +37,7 @@ Endpoints:
 - CRUD /addresses (own only); PUT /addresses/{id}/default
 - ADMIN: GET /users (paged, filter email/status), PUT /users/{id}/status, GET /users/{id}
 - Internal: GET /internal/v1/users/{id} (id, email, fullName, phone) for notification/order
-Rules: email unique case-insensitive; password ≥ 8 chars with letter+digit; 5 failed logins → no lockout (out of scope); reset token valid 30 min, sent via notification-service; first ADMIN seeded by migration (email from env `ADMIN_EMAIL`, password `ADMIN_PASSWORD`); max 10 addresses per user; exactly one default address.
+Rules: email unique case-insensitive; password ≥ 8 chars with letter+digit; 5 failed logins → no lockout (out of scope); reset token valid 30 min, sent via notification-service; first ADMIN seeded at startup with email/password from env `ADMIN_EMAIL`/`ADMIN_PASSWORD` and BCrypt hash; max 10 addresses per user; exactly one default address.
 
 ### §4.2 catalog-service (catalog_db)
 Tables:
@@ -166,5 +166,5 @@ On DELIVERED: call catalog sold-count; COD payment marked collected.
 ## §7 Non-functional
 - Every list endpoint paged. N+1 forbidden (use fetch joins/`@EntityGraph`/batch endpoints).
 - OpenAPI available at `/swagger-ui.html` per service.
-- Seed data (dev profile, Flyway `R__seed_dev.sql` or runner): 1 admin, 1 customer, 5 categories, 20 products with variants/images (placeholder URLs), 3 coupons.
+- Seed data (dev profile, Liquibase contexts or runner): 1 admin, 1 customer, 5 categories, 20 products with variants/images (placeholder URLs), 3 coupons.
 - Logging: JSON-less plain; include `X-Request-Id` in MDC.
