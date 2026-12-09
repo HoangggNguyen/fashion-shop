@@ -24,12 +24,13 @@ Legend: `[ ]` todo, `[x]` done. Task ID = `P<phase>-T<n>`. "SPEC §x" = section 
 ## P0 Bootstrap & shared lib
 - [x] P0-T1 Create Maven multi-module parent `backend/` (Java 19, Spring Boot 3.3 BOM, modern libs e.g. JHipster framework/helpers where suitable, modules listed in CONTEXT.md). Empty service modules with `Application` class + `/actuator/health`.
 - [x] P0-T2 `common` module: `ApiResponse`, `PageResponse`, `ErrorCode`, exceptions, `GlobalExceptionHandler`, `BaseEntity` (auditing), `InternalAuthFilter` (R6), `@RequireRole`, `BaseClient` (RestClient, timeouts, internal token, error mapping). Unit tests.
-- [x] P0-T3 Local infra setup (no Docker): `scripts/init-mysql.sql` (creates all `*_db` schemas + user), `.env.example`, and local dev profile config (MySQL 8 localhost:3306, MailHog/local SMTP 1025).
+- [x] P0-T3 Local infra setup: `scripts/init-mysql.sql` (creates all `*_db` schemas + user), `.env.example`, and local dev profile config (MySQL 8 localhost:3306, MailHog/local SMTP 1025).
 - [x] P0-T4 `gateway`: routes (SPEC §3), JWT validation filter, header injection/stripping, CORS, `X-Request-Id`, block `/internal/**`. Tests with WireMock-free `WebTestClient`.
+- [ ] P0-T5 Docker Compose MySQL 8.4, persistent volume, health check, and initialization of per-service schemas.
 - Exit: `mvn clean verify` passes; `gateway` starts and `/actuator/health` responds UP.
 
 ## P1 auth-service (SPEC §4.1)
-- [x] P1-T1 Flyway V1 tables + entities + repositories + admin seed from env.
+- [x] P1-T1 Liquibase XML initial schema + entities + repositories + admin seed from env.
 - [ ] P1-T2 Register, login, JWT issue (access/refresh), refresh rotation, logout.
 - [ ] P1-T3 Forgot/reset password (token hashed, 30 min) — notification call via `NotificationClient` (stub OK until P8, behind interface).
 - [ ] P1-T4 Profile get/update, change password.

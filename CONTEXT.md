@@ -13,7 +13,7 @@ qlvatkpm/
     common/           # shared lib (ApiResponse, errors, security headers, base classes)
     gateway/ auth-service/ catalog-service/ inventory-service/ cart-service/
     promotion-service/ order-service/ payment-service/ notification-service/
-  frontend/           # React + Vite + TS
+  front-end/          # customer-web + admin-web React microfrontends and shared packages
 ```
 
 ## Services (update status: todo | wip | done)
@@ -35,17 +35,20 @@ qlvatkpm/
 - Files (P0-T1): `backend/pom.xml`, `backend/common/pom.xml`, 9 service modules (`pom.xml`, `*Application.java`, `application.yml`, `*ApplicationTests.java`), `.gitignore`
 - Files (P0-T2): `common` (`ApiResponse`, `ApiError`, `PageResponse`, `BaseEntity`, `ErrorCode`, exceptions, `GlobalExceptionHandler`, `InternalAuthFilter`, `UserContext`, `@RequireRole`, `BaseClient`, `CommonAutoConfiguration`) + 5 unit test classes
 - Files (P0-T3): `scripts/init-mysql.sql`, `.env.example`
+- Files (P0-T5): `docker-compose.yml` (MySQL 8.4, persistent volume, healthcheck), Docker init SQL mount; compose syntax validated.
 - Files (P0-T4): `gateway` (`GatewaySecurityFilter`, `InternalBlockWebFilter`, `JwtTokenVerifier`, `PublicRouteMatcher`, `application.yml`, `GatewaySecurityTests`)
 - Phase P0 Summary: Bootstrapped Java 19 + Spring Boot 3.3.5 Maven multi-module backend (`common`, `gateway`, 8 services), local MySQL/env setup, and verified `mvn clean verify` passes across all 11 artifacts.
 
 ## Implemented tables (append: `table — service — migration file`)
-- `users`, `refresh_tokens`, `password_reset_tokens`, `addresses` — auth-service — `V1__auth_tables.sql`
+- `users`, `refresh_tokens`, `password_reset_tokens`, `addresses` — auth-service — Liquibase `db/changelog/changes/001-auth-tables.xml`
 
 ## Decisions (append: `date — decision — reason`)
 - 2026-11-24 — Keep markdown docs (`AGENTS.md`, `CONTEXT.md`, `PLAN.md`, `RULES.md`, `SPEC.md`) at repo root instead of `docs/` — user preference.
 - 2026-11-24 — Use Java 19 + Spring Boot 3.3.x (and modern libs like JHipster helpers/springdoc/MapStruct where helpful) — user preference.
-- 2026-11-24 — Skip Docker and Testcontainers; run MySQL 8 / MailHog (or local SMTP) directly on host and use H2 (MySQL mode) / local MySQL for tests — user preference.
-- 2026-11-24 — Seed initial admin with a transactional startup runner after Flyway, hashing `ADMIN_PASSWORD` with BCrypt rather than embedding credentials in SQL.
+- 2026-11-24 — Use Docker Compose for MySQL; use H2 (MySQL mode) for tests — user preference (updated 2026-12-06).
+- 2026-11-24 — Seed initial admin with a transactional startup runner, hashing `ADMIN_PASSWORD` with BCrypt rather than embedding credentials in SQL.
+- 2026-12-06 — Replace Flyway with Liquibase XML for schema migrations; split the frontend into customer-web and admin-web microfrontends.
 
 ## Known issues
-- P1-T1 migration and seed verified on H2; local MySQL migration not yet verified.
+- Maven tests are currently blocked because Maven Central access is denied by the environment; Maven can create its local cache under the workspace.
+- Docker Compose syntax is valid; live MySQL startup still needs verification.

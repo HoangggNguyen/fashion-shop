@@ -4,6 +4,8 @@ server:
 spring:
   application:
     name: auth-service
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
   datasource:
     url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/auth_db
     username: ${DB_USER}
@@ -13,6 +15,10 @@ spring:
       ddl-auto: validate
 
 app:
+  jwt:
+    secret: ${JWT_SECRET:change-this-256-bit-secret-key-for-local-dev-only-please-32bytes}
+    access-ttl-seconds: 900
+    refresh-ttl-seconds: 604800
   admin:
     email: ${ADMIN_EMAIL}
     password: ${ADMIN_PASSWORD}
