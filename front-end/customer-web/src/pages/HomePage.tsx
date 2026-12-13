@@ -12,7 +12,7 @@ export default function HomePage() {
   return <main>
     <section className="hero">
       <div className="hero-image" />
-      <div className="hero-copy"><p className="eyebrow">BỘ SƯU TẬP THU ĐÔNG 2026</p><h1>Mặc điều<br />bạn cảm thấy.</h1>
+      <div className="hero-copy"><p className="eyebrow">BỘ SƯU TẬP THU ĐÔNG 2026</p><h1><span>Mặc điều</span><span>bạn cảm thấy.</span></h1>
         <p className="hero-sub">Những thiết kế tinh giản, được tạo nên để đi cùng bạn qua mọi nhịp sống.</p>
         <Link to="/products" className="button button-dark">KHÁM PHÁ BỘ SƯU TẬP <span>↗</span></Link>
       </div>

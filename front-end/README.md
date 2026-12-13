@@ -18,7 +18,7 @@ npm --version
 ## 2. Cài đặt
 
 Chạy từ `fashion-shop/front-end`:
-
+ 
 ```powershell
 npm install
 ```

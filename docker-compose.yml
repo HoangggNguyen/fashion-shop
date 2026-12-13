@@ -6,7 +6,7 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root-local-only}
     ports:
-      - "${DB_PORT:-3306}:3306"
+      - "${DB_PORT:-3307}:3306"
     volumes:
       - fashion_shop_mysql:/var/lib/mysql
       - ./scripts/init-mysql.sql:/docker-entrypoint-initdb.d/01-init-mysql.sql:ro
