@@ -9,6 +9,8 @@ import com.shop.auth.service.AccountService;
 import com.shop.common.api.ApiResponse;
 import com.shop.common.security.RequireRole;
 import com.shop.common.security.UserContext;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -27,6 +29,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1")
 @RequiredArgsConstructor
 @RequireRole("CUSTOMER")
+@Tag(name = "Customer account", description = "Hồ sơ cá nhân và địa chỉ giao hàng")
+@SecurityRequirement(name = "bearerAuth")
 public class AccountController {
     private final AccountService accounts;
 

@@ -28,6 +28,36 @@ spring:
             allowedHeaders: "*"
             allowCredentials: true
       routes:
+        - id: auth-openapi
+          uri: "${AUTH_URL:http://localhost:8081}"
+          predicates:
+            - Path=/openapi/auth
+          filters:
+            - SetPath=/v3/api-docs
+        - id: catalog-openapi
+          uri: "${CATALOG_URL:http://localhost:8082}"
+          predicates:
+            - Path=/openapi/catalog
+          filters:
+            - SetPath=/v3/api-docs
+        - id: inventory-openapi
+          uri: "${INVENTORY_URL:http://localhost:8083}"
+          predicates:
+            - Path=/openapi/inventory
+          filters:
+            - SetPath=/v3/api-docs
+        - id: promotion-openapi
+          uri: "${PROMOTION_URL:http://localhost:8085}"
+          predicates:
+            - Path=/openapi/promotions
+          filters:
+            - SetPath=/v3/api-docs
+        - id: order-openapi
+          uri: "${ORDER_URL:http://localhost:8086}"
+          predicates:
+            - Path=/openapi/orders
+          filters:
+            - SetPath=/v3/api-docs
         - id: auth-service
           uri: "${AUTH_URL:http://localhost:8081}"
           predicates:
@@ -56,6 +86,22 @@ spring:
           uri: "${PAYMENT_URL:http://localhost:8087}"
           predicates:
             - Path=/api/v1/payments/**
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    urls:
+      - name: Authentication & Account API
+        url: /openapi/auth
+      - name: Catalog API
+        url: /openapi/catalog
+      - name: Inventory API
+        url: /openapi/inventory
+      - name: Promotions API
+        url: /openapi/promotions
+      - name: Orders API
+        url: /openapi/orders
+    urls-primary-name: Catalog API
 
 app:
   jwt:

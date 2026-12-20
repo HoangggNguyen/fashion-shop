@@ -8,6 +8,8 @@ import com.shop.inventory.dto.CreateStockRequest;
 import com.shop.inventory.dto.StockMovementResponse;
 import com.shop.inventory.dto.StockResponse;
 import com.shop.inventory.service.StockService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -24,6 +26,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1/inventory")
 @RequireRole("ADMIN")
 @RequiredArgsConstructor
+@Tag(name = "Admin — Inventory", description = "Tra cứu và điều chỉnh tồn kho")
+@SecurityRequirement(name = "bearerAuth")
 public class InventoryController {
     private final StockService stocks;
 

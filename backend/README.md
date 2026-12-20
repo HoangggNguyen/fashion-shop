@@ -150,6 +150,12 @@ Invoke-RestMethod http://localhost:8080/actuator/health
 
 ## Admin và API hiện có
 
+### Swagger / OpenAPI
+
+Khởi động gateway cùng các service cần xem, sau đó mở `http://localhost:8080/swagger-ui.html`. Đây là Swagger tập trung cho các API hiện có mà frontend gọi; chọn service trong danh sách ở góc trên bên phải. Nút **Authorize** nhận JWT từ API đăng nhập. Tài liệu JSON tập trung có thể lấy tại `/openapi/auth`, `/openapi/catalog`, `/openapi/inventory`, `/openapi/promotions` và `/openapi/orders`.
+
+Swagger UI riêng của service cũng ở `http://localhost:<port>/swagger-ui.html`; JSON ở `/v3/api-docs`. Để thử API cần xác thực, dùng giao diện tập trung qua Gateway. Cart, payment và notification hiện chưa có controller nghiệp vụ nên chưa có endpoint Swagger.
+
 Lần đầu auth-service chạy với database trống, `AdminSeed` tạo tài khoản từ `ADMIN_EMAIL`/`ADMIN_PASSWORD`, lưu mật khẩu BCrypt. Local mặc định là `admin@fashionshop.vn` / `Admin@123`.
 
 ```powershell

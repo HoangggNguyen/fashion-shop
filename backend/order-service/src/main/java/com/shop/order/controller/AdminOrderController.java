@@ -8,6 +8,8 @@ import com.shop.order.dto.AdminStatsResponse;
 import com.shop.order.dto.OrderListItemResponse;
 import com.shop.order.dto.OrderStatusChangeRequest;
 import com.shop.order.service.AdminOrderService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.time.LocalDate;
 import lombok.RequiredArgsConstructor;
@@ -23,6 +25,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1/admin")
 @RequireRole("ADMIN")
 @RequiredArgsConstructor
+@Tag(name = "Admin — Orders", description = "Quản lý đơn hàng và thống kê doanh thu")
+@SecurityRequirement(name = "bearerAuth")
 public class AdminOrderController {
     private final AdminOrderService orders;
 

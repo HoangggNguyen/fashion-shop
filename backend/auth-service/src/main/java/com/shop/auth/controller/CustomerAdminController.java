@@ -8,6 +8,8 @@ import com.shop.auth.service.CustomerAdminService;
 import com.shop.common.api.ApiResponse;
 import com.shop.common.api.PageResponse;
 import com.shop.common.security.RequireRole;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,6 +24,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1/users")
 @RequireRole("ADMIN")
 @RequiredArgsConstructor
+@Tag(name = "Admin — Customers", description = "Tra cứu khách hàng và cập nhật trạng thái tài khoản")
+@SecurityRequirement(name = "bearerAuth")
 public class CustomerAdminController {
     private final CustomerAdminService customers;
 

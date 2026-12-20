@@ -7,6 +7,8 @@ import com.shop.common.security.UserContext;
 import com.shop.order.dto.OrderListItemResponse;
 import com.shop.order.dto.OrderCreateRequest;
 import com.shop.order.service.AdminOrderService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,6 +23,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1/orders")
 @RequireRole("CUSTOMER")
 @RequiredArgsConstructor
+@Tag(name = "Customer — Orders", description = "Tạo đơn hàng và xem lịch sử mua hàng")
+@SecurityRequirement(name = "bearerAuth")
 public class CustomerOrderController {
     private final AdminOrderService orders;
 

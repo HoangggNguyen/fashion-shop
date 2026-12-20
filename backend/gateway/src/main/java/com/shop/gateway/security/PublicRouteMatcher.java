@@ -21,6 +21,11 @@ public class PublicRouteMatcher {
     private static final List<String> PUBLIC_GET_PATTERNS = List.of(
         "/actuator/health",
         "/actuator/info",
+        "/swagger-ui.html",
+        "/swagger-ui/**",
+        "/v3/api-docs/**",
+        "/openapi/**",
+        "/webjars/**",
         "/api/v1/products/**",
         "/api/v1/categories/**",
         "/api/v1/brands/**",

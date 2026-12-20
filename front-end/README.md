@@ -96,6 +96,10 @@ npm run build
 npm test
 ```
 
+## Swagger / OpenAPI cho API frontend
+
+Frontend gọi backend qua Gateway. Khi Gateway và service tương ứng đang chạy, xem endpoint/schema và thử API tại [Swagger UI](http://localhost:8080/swagger-ui.html). Chọn nhóm Auth, Catalog, Inventory, Promotions hoặc Orders; lấy JWT từ đăng nhập rồi dùng **Authorize** để gọi các endpoint cần đăng nhập/quản trị. Swagger chỉ liệt kê endpoint backend đã triển khai; một số màn hình gọi API chưa có controller tương ứng.
+
 Build lần lượt shared core, customer, admin; test chạy Vitest cho hai app. Có thể build riêng:
 
 ```powershell
