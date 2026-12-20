@@ -8,5 +8,9 @@ spring:
     hibernate:
       ddl-auto: validate
     open-in-view: false
+    properties:
+      hibernate:
+        type:
+          preferred_boolean_jdbc_type: BOOLEAN
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.xml

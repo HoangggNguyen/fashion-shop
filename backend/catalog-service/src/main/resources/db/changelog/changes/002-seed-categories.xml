@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+    <changeSet id="002-seed-categories" author="fashion-shop">
+        <insert tableName="categories"><column name="name" value="Áo"/><column name="slug" value="ao"/><column name="sort_order" valueNumeric="1"/><column name="active" valueBoolean="true"/><column name="created_at" valueDate="2026-01-01T00:00:00"/><column name="updated_at" valueDate="2026-01-01T00:00:00"/></insert>
+        <insert tableName="categories"><column name="name" value="Quần"/><column name="slug" value="quan"/><column name="sort_order" valueNumeric="2"/><column name="active" valueBoolean="true"/><column name="created_at" valueDate="2026-01-01T00:00:00"/><column name="updated_at" valueDate="2026-01-01T00:00:00"/></insert>
+        <insert tableName="categories"><column name="name" value="Váy"/><column name="slug" value="vay"/><column name="sort_order" valueNumeric="3"/><column name="active" valueBoolean="true"/><column name="created_at" valueDate="2026-01-01T00:00:00"/><column name="updated_at" valueDate="2026-01-01T00:00:00"/></insert>
+        <insert tableName="categories"><column name="name" value="Phụ kiện"/><column name="slug" value="phu-kien"/><column name="sort_order" valueNumeric="4"/><column name="active" valueBoolean="true"/><column name="created_at" valueDate="2026-01-01T00:00:00"/><column name="updated_at" valueDate="2026-01-01T00:00:00"/></insert>
+    </changeSet>
+</databaseChangeLog>

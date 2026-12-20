@@ -2,8 +2,33 @@ server:
   port: 8086
 
 spring:
+  config:
+    import:
+      - optional:file:./.env[.properties]
+      - optional:file:../.env[.properties]
+      - optional:file:../../.env[.properties]
   application:
     name: order-service
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/order_db
+    username: ${DB_USER:shop_user}
+    password: ${DB_PASSWORD:shop_password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        type:
+          preferred_boolean_jdbc_type: TINYINT
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+
+app:
+  internal-token: ${INTERNAL_TOKEN:dev-internal-token-change-in-prod}
+  catalog-url: ${CATALOG_URL:http://localhost:8082}
+  promotion-url: ${PROMOTION_URL:http://localhost:8085}
+  revenue-baseline-amount: ${REVENUE_BASELINE_AMOUNT:128000000}
 
 management:
   endpoints:

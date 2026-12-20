@@ -2,6 +2,11 @@ server:
   port: 8081
 
 spring:
+  config:
+    import:
+      - optional:file:./.env[.properties]
+      - optional:file:../.env[.properties]
+      - optional:file:../../.env[.properties]
   application:
     name: auth-service
   liquibase:
@@ -13,8 +18,13 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
+    properties:
+      hibernate:
+        type:
+          preferred_boolean_jdbc_type: TINYINT
 
 app:
+  internal-token: ${INTERNAL_TOKEN:dev-internal-token-change-in-prod}
   jwt:
     secret: ${JWT_SECRET:change-this-256-bit-secret-key-for-local-dev-only-please-32bytes}
     access-ttl-seconds: 900

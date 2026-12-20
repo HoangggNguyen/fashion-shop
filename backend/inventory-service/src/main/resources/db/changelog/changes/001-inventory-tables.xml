@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+    <changeSet id="001-inventory-tables" author="fashion-shop">
+        <createTable tableName="stocks">
+            <column name="id" type="BIGINT" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="variant_id" type="BIGINT"><constraints nullable="false" unique="true" uniqueConstraintName="uk_stocks_variant"/></column>
+            <column name="sku" type="VARCHAR(100)"><constraints nullable="false" unique="true" uniqueConstraintName="uk_stocks_sku"/></column>
+            <column name="product_name" type="VARCHAR(255)"><constraints nullable="false"/></column>
+            <column name="quantity" type="INT"><constraints nullable="false"/></column>
+            <column name="reserved" type="INT" defaultValueNumeric="0"><constraints nullable="false"/></column>
+            <column name="version" type="BIGINT" defaultValueNumeric="0"><constraints nullable="false"/></column>
+            <column name="created_at" type="TIMESTAMP(6)"><constraints nullable="false"/></column>
+            <column name="updated_at" type="TIMESTAMP(6)"><constraints nullable="false"/></column>
+        </createTable>
+        <createIndex tableName="stocks" indexName="idx_stocks_sku"><column name="sku"/></createIndex>
+        <createTable tableName="stock_movements">
+            <column name="id" type="BIGINT" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="variant_id" type="BIGINT"><constraints nullable="false"/></column>
+            <column name="movement_type" type="VARCHAR(16)"><constraints nullable="false"/></column>
+            <column name="quantity" type="INT"><constraints nullable="false"/></column>
+            <column name="reference" type="VARCHAR(120)"/>
+            <column name="note" type="VARCHAR(500)"/>
+            <column name="created_at" type="TIMESTAMP(6)"><constraints nullable="false"/></column>
+            <column name="updated_at" type="TIMESTAMP(6)"><constraints nullable="false"/></column>
+        </createTable>
+        <createIndex tableName="stock_movements" indexName="idx_stock_movements_variant_created"><column name="variant_id"/><column name="created_at"/></createIndex>
+    </changeSet>
+</databaseChangeLog>

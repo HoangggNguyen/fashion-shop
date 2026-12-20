@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+    <changeSet id="003-seed-store-products" author="fashion-shop">
+        <sql><![CDATA[
+            INSERT INTO products (name,slug,description,category_id,gender,base_price,sale_price,status,avg_rating,review_count,sold_count,deleted,created_at,updated_at)
+            SELECT 'Áo khoác linen dáng rộng','ao-khoac-linen','Áo khoác linen dáng rộng',c.id,'WOMEN',1280000,1090000,'ACTIVE',0,0,0,0,CURRENT_TIMESTAMP(6),CURRENT_TIMESTAMP(6) FROM categories c WHERE c.slug='ao' AND NOT EXISTS (SELECT 1 FROM products p WHERE p.slug='ao-khoac-linen') LIMIT 1;
+            INSERT INTO products (name,slug,description,category_id,gender,base_price,status,avg_rating,review_count,sold_count,deleted,created_at,updated_at)
+            SELECT 'Sơ mi cotton cổ mở','so-mi-cotton','Sơ mi cotton cổ mở',c.id,'MEN',890000,'ACTIVE',0,0,0,0,CURRENT_TIMESTAMP(6),CURRENT_TIMESTAMP(6) FROM categories c WHERE c.slug='ao' AND NOT EXISTS (SELECT 1 FROM products p WHERE p.slug='so-mi-cotton') LIMIT 1;
+            INSERT INTO products (name,slug,description,category_id,gender,base_price,sale_price,status,avg_rating,review_count,sold_count,deleted,created_at,updated_at)
+            SELECT 'Quần suông tailored','quan-suong-tailored','Quần suông tailored',c.id,'MEN',1190000,990000,'ACTIVE',0,0,0,0,CURRENT_TIMESTAMP(6),CURRENT_TIMESTAMP(6) FROM categories c WHERE c.slug='quan' AND NOT EXISTS (SELECT 1 FROM products p WHERE p.slug='quan-suong-tailored') LIMIT 1;
+            INSERT INTO products (name,slug,description,category_id,gender,base_price,status,avg_rating,review_count,sold_count,deleted,created_at,updated_at)
+            SELECT 'Đầm midi Solène','dam-midi-solene','Đầm midi Solène',c.id,'WOMEN',1590000,'ACTIVE',0,0,0,0,CURRENT_TIMESTAMP(6),CURRENT_TIMESTAMP(6) FROM categories c WHERE c.slug='vay' AND NOT EXISTS (SELECT 1 FROM products p WHERE p.slug='dam-midi-solene') LIMIT 1;
+            INSERT INTO products (name,slug,description,category_id,gender,base_price,status,avg_rating,review_count,sold_count,deleted,created_at,updated_at)
+            SELECT 'Áo thun organic essential','ao-thun-organic','Áo thun organic essential',c.id,'MEN',590000,'ACTIVE',0,0,0,0,CURRENT_TIMESTAMP(6),CURRENT_TIMESTAMP(6) FROM categories c WHERE c.slug='ao' AND NOT EXISTS (SELECT 1 FROM products p WHERE p.slug='ao-thun-organic') LIMIT 1;
+            INSERT INTO products (name,slug,description,category_id,gender,base_price,status,avg_rating,review_count,sold_count,deleted,created_at,updated_at)
+            SELECT 'Túi đeo vai mini','tui-deo-vai-mini','Túi đeo vai mini',c.id,'WOMEN',980000,'ACTIVE',0,0,0,0,CURRENT_TIMESTAMP(6),CURRENT_TIMESTAMP(6) FROM categories c WHERE c.slug='phu-kien' AND NOT EXISTS (SELECT 1 FROM products p WHERE p.slug='tui-deo-vai-mini') LIMIT 1;
+        ]]></sql>
+    </changeSet>
+</databaseChangeLog>

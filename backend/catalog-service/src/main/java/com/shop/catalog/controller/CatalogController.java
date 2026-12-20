@@ -2,7 +2,10 @@ package com.shop.catalog.controller;
 
 import com.shop.catalog.domain.*;
 import com.shop.catalog.dto.ProductWriteRequest;
+import com.shop.catalog.dto.AdminReviewResponse;
+import com.shop.catalog.dto.ReviewStatusRequest;
 import com.shop.catalog.service.CatalogService;
+import com.shop.catalog.service.AdminReviewService;
 import com.shop.common.api.ApiResponse;
 import com.shop.common.api.PageResponse;
 import com.shop.common.security.RequireRole;
@@ -16,6 +19,9 @@ import org.springframework.web.bind.annotation.*;
 @RestController @RequestMapping("/api/v1") @RequiredArgsConstructor
 public class CatalogController {
     private final CatalogService catalog;
+    private final AdminReviewService reviews;
+    @GetMapping("/reviews") @RequireRole("ADMIN") public ApiResponse<PageResponse<AdminReviewResponse>> reviews(@RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="50") int size) { return ApiResponse.ok(reviews.list(page,size)); }
+    @PutMapping("/reviews/{id}/status") @RequireRole("ADMIN") public ApiResponse<AdminReviewResponse> reviewStatus(@PathVariable Long id,@Valid @RequestBody ReviewStatusRequest request) { return ApiResponse.ok(reviews.changeStatus(id,request.status())); }
     @GetMapping("/products") public ApiResponse<PageResponse<Product>> products(@RequestParam(defaultValue="0") int page,
             @RequestParam(defaultValue="20") int size, @RequestParam(required=false) Long categoryId) {
         return ApiResponse.ok(PageResponse.from(catalog.products(page,size,categoryId)));

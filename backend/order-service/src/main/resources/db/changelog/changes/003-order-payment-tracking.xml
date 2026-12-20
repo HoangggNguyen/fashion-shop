@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+    <changeSet id="003-order-payment-tracking" author="fashion-shop">
+        <addColumn tableName="orders">
+            <column name="payment_method" type="VARCHAR(16)" defaultValue="COD"/>
+            <column name="paid_at" type="TIMESTAMP(6)"/>
+        </addColumn>
+        <addNotNullConstraint tableName="orders" columnName="payment_method" columnDataType="VARCHAR(16)"/>
+    </changeSet>
+</databaseChangeLog>

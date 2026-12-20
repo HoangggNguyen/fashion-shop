@@ -3,6 +3,7 @@ import { useSyncExternalStore } from 'react';
 export interface CartLine {
   key: string;
   productId: number;
+  slug: string;
   variantId?: number;
   name: string;
   price: number;

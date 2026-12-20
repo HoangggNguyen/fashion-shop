@@ -9,6 +9,7 @@ export interface Product {
   salePrice?: number | null;
   primaryImage?: string;
   status?: string;
+  gender?: string;
   categoryId?: number;
   variants?: Array<{ id: number; color: string; size: string; sku: string }>;
 }
@@ -38,7 +39,7 @@ export class CheckoutFacade {
     return apiData(http.post<Envelope<unknown>>('/orders/preview', input));
   }
 
-  async placeOrder(input: { paymentMethod: 'COD' | 'VNPAY'; couponCode?: string; addressId?: number; address?: CheckoutAddress }, idempotencyKey: string): Promise<CheckoutResult> {
+  async placeOrder(input: { paymentMethod: 'COD' | 'VNPAY'; couponCode?: string; addressId?: number; address?: CheckoutAddress; items: Array<{ productSlug: string; quantity: number }> }, idempotencyKey: string): Promise<CheckoutResult> {
     const result = await apiData<CheckoutResult>(http.post<Envelope<CheckoutResult>>('/orders', input, {
       headers: { 'Idempotency-Key': idempotencyKey },
     }));

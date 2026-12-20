@@ -1,0 +1,5 @@
+package com.shop.promotion.dto;
+
+import java.math.BigDecimal;
+
+public record CouponValidationResponse(boolean valid, String code, BigDecimal discountAmount, String message) { }

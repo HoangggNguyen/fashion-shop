@@ -9,6 +9,10 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
+    properties:
+      hibernate:
+        type:
+          preferred_boolean_jdbc_type: BOOLEAN
 app:
   jwt:
     secret: test-secret-for-jwt-signing-that-is-at-least-32-bytes-long

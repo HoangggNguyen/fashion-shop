@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+    <changeSet id="002-order-shipping-address" author="fashion-shop">
+        <addColumn tableName="orders">
+            <column name="shipping_province" type="VARCHAR(255)" defaultValue=""/>
+            <column name="shipping_district" type="VARCHAR(255)" defaultValue=""/>
+            <column name="shipping_ward" type="VARCHAR(255)" defaultValue=""/>
+            <column name="shipping_street" type="VARCHAR(255)" defaultValue=""/>
+            <column name="idempotency_key" type="VARCHAR(64)"/>
+            <column name="subtotal" type="DECIMAL(15,0)" defaultValueNumeric="0"/>
+            <column name="shipping_fee" type="DECIMAL(15,0)" defaultValueNumeric="0"/>
+            <column name="discount_amount" type="DECIMAL(15,0)" defaultValueNumeric="0"/>
+            <column name="coupon_code" type="VARCHAR(60)"/>
+        </addColumn>
+        <addUniqueConstraint tableName="orders" columnNames="idempotency_key" constraintName="uk_orders_idempotency_key"/>
+        <addNotNullConstraint tableName="orders" columnName="shipping_province" columnDataType="VARCHAR(255)"/>
+        <addNotNullConstraint tableName="orders" columnName="shipping_district" columnDataType="VARCHAR(255)"/>
+        <addNotNullConstraint tableName="orders" columnName="shipping_ward" columnDataType="VARCHAR(255)"/>
+        <addNotNullConstraint tableName="orders" columnName="shipping_street" columnDataType="VARCHAR(255)"/>
+    </changeSet>
+</databaseChangeLog>

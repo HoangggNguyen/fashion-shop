@@ -20,7 +20,7 @@ export default function ProductPage() {
         <p className="detail-description">Một thiết kế tối giản với phom dáng phóng khoáng, được hoàn thiện từ chất liệu tuyển chọn cho cảm giác nhẹ nhàng suốt ngày dài.</p>
         <div className="option-block"><div className="option-title"><span>KÍCH CỠ</span><button type="button">Hướng dẫn chọn size</button></div><div className="size-list">{['S', 'M', 'L', 'XL'].map((value) => <button type="button" className={size === value ? 'size-option selected' : 'size-option'} onClick={() => setSize(value)} key={value}>{value}</button>)}</div></div>
         <div className="option-block"><div className="option-title"><span>MÀU SẮC</span><span>Olive / 02</span></div><div className="color-list"><button className="color-option olive" aria-label="Olive"/><button className="color-option sand" aria-label="Sand"/><button className="color-option black" aria-label="Black"/></div></div>
-        <button type="button" className="button button-dark add-button" onClick={() => { cartStore.add({ productId: product.id, name: product.name, price, image, size, color: 'Olive' }); setAdded(true); }}>{added ? 'ĐÃ THÊM VÀO TÚI ✓' : 'THÊM VÀO TÚI'} <span>↗</span></button>
+        <button type="button" className="button button-dark add-button" onClick={() => { cartStore.add({ productId: product.id, slug: product.slug, name: product.name, price, image, size, color: 'Olive' }); setAdded(true); }}>{added ? 'ĐÃ THÊM VÀO TÚI ✓' : 'THÊM VÀO TÚI'} <span>↗</span></button>
         <div className="detail-perks"><p>↗ Giao hàng miễn phí từ 1.500.000₫</p><p>↗ Đổi trả trong vòng 14 ngày</p><p>↗ Thanh toán an toàn, linh hoạt</p></div>
       </div></section>
   </main>;
